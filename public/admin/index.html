@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الإدارة | تواتُر للإنتاج الإعلامي</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+
+<div id="loginView" class="login-view">
+  <div class="login-card">
+    <img class="login-logo" src="/brand/logo-ar-horizontal.png" alt="تواتُر للإنتاج الإعلامي">
+    <h1>لوحة إدارة المشروع</h1>
+    <p class="login-sub">أدخل الرمز السري لإدارة المحتوى والوسائط وطلبات العملاء.</p>
+    <form id="loginForm" class="login-form" autocomplete="on">
+      <label for="passcodeInput">الرمز السري</label>
+      <input id="passcodeInput" name="passcode" type="password" required autocomplete="current-password" placeholder="أدخل الرمز السري">
+      <button type="submit" id="loginBtn" class="btn btn-primary full">دخول</button>
+      <p id="loginError" class="err-msg" role="alert" aria-live="polite"></p>
+    </form>
+    <a href="/" class="back-link">العودة إلى الموقع العام ←</a>
+  </div>
+</div>
+
+<div id="appView" class="app-view hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <img src="/brand/logo-ar-horizontal.png" alt="تواتُر" class="topbar-logo">
+        <span class="topbar-badge">الإدارة</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">عرض الموقع</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger-ghost btn-sm">تسجيل خروج</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="أقسام لوحة الإدارة">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="orders">
+        الطلبات <span id="ordersNewBadge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="applicants">
+        المتقدمين <span id="applicantsNewBadge" class="tab-badge hidden">0</span>
+      </button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="content">المحتوى</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="media">الوسائط</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="work">الأعمال</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: ORDERS -->
+    <section id="tab-orders" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>طلبات العملاء</h2>
+          <p class="muted">متابعة طلبات عروض الأسعار وتحديث حالاتها.</p>
+        </div>
+        <div class="head-btns">
+          <button type="button" id="refreshOrdersBtn" class="btn btn-ghost btn-sm">تحديث</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">تصدير CSV</button>
+        </div>
+      </div>
+
+      <div id="orderStats" class="stats-grid"></div>
+
+      <div class="filter-bar">
+        <select id="filterStatus" aria-label="تصفية حسب الحالة">
+          <option value="all">كل الحالات</option>
+          <option value="جديد">جديد</option>
+          <option value="قيد المتابعة">قيد المتابعة</option>
+          <option value="تم التواصل">تم التواصل</option>
+          <option value="مكتمل">مكتمل</option>
+          <option value="ملغي">ملغي</option>
+        </select>
+        <select id="filterService" aria-label="تصفية حسب الخدمة">
+          <option value="all">كل الخدمات</option>
+        </select>
+        <input id="filterQuery" type="search" placeholder="بحث بالاسم أو وسيلة التواصل…" aria-label="بحث في الطلبات">
+      </div>
+
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <!-- TAB: APPLICANTS -->
+    <section id="tab-applicants" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>المتقدمين للانضمام</h2>
+          <p class="muted">طلبات الانضمام من قسم «انضم إلينا»، الأحدث أولاً.</p>
+        </div>
+        <div class="head-btns">
+          <button type="button" id="refreshApplicantsBtn" class="btn btn-ghost btn-sm">تحديث</button>
+          <button type="button" id="exportApplicantsBtn" class="btn btn-primary btn-sm">تصدير CSV</button>
+        </div>
+      </div>
+      <div id="applicantStats" class="stats-grid"></div>
+      <div class="filter-bar">
+        <select id="applicantFilterStatus" aria-label="تصفية حسب الحالة">
+          <option value="all">كل الحالات</option>
+          <option value="جديد">جديد</option>
+          <option value="قيد المراجعة">قيد المراجعة</option>
+          <option value="مقبول">مقبول</option>
+          <option value="غير مناسب">غير مناسب</option>
+        </select>
+        <input id="applicantFilterQuery" type="search" placeholder="بحث بالاسم أو المسار أو الرقم…" aria-label="بحث في المتقدمين">
+      </div>
+      <div id="applicantsList" class="orders-list"></div>
+    </section>
+
+    <!-- TAB 2: CONTENT -->
+    <section id="tab-content" class="panel hidden" role="tabpanel">
+      <div class="panel-head sticky-head">
+        <div>
+          <h2>المحتوى والنصوص</h2>
+          <p class="muted">تعديل جميع نصوص الموقع وبيانات التواصل.</p>
+        </div>
+        <div class="head-btns">
+          <button type="button" id="saveContentBtn" class="btn btn-primary">حفظ التعديلات</button>
+        </div>
+      </div>
+      <div id="contentFormWrap" class="stack"></div>
+    </section>
+
+    <!-- TAB 3: MEDIA -->
+    <section id="tab-media" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>الوسائط والصور والفيديو</h2>
+          <p class="muted">استبدال الشعارات وفيديو الشو ريل وصور الخدمات والكواليس مباشرة من الاستوديو.</p>
+        </div>
+      </div>
+      <div id="mediaWrap" class="stack"></div>
+    </section>
+
+    <!-- TAB 4: WORK -->
+    <section id="tab-work" class="panel hidden" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>معرض الأعمال</h2>
+          <p class="muted">إضافة وتعديل وترتيب الأعمال المعروضة للزوار.</p>
+        </div>
+        <div class="head-btns">
+          <button type="button" id="deleteSamplesBtn" class="btn btn-danger-ghost btn-sm hidden">حذف النماذج المؤقتة</button>
+          <button type="button" id="addWorkBtn" class="btn btn-primary btn-sm">+ إضافة عمل</button>
+        </div>
+      </div>
+      <div id="workEditorWrap" class="hidden"></div>
+      <div id="workList" class="work-admin-grid"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="/defaults.js?v=1"></script>
+<script src="/admin/admin.js?v=3"></script>
+</body>
+</html>
